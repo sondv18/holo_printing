@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HOLO Printing chạy trên VPS: Caddy (HTTPS tự động) -> HOLO Printing. Cấu hình trong file .env cạnh file này.
+# Chạy:      docker compose up -d
+# Mã khởi tạo lần đầu:  docker compose logs pos
+# Cập nhật:  docker compose pull && docker compose up -d
+services:
+  pos:
+    image: ghcr.io/sondv18/holo_printing:${PR_VERSION:-2}
+    restart: unless-stopped
+    environment:
+      PR_PUBLIC_HOSTS: ${PR_DOMAIN:?Khai báo PR_DOMAIN trong file .env}
+      PR_EXTERNAL_BACKUP_DIR: /backup-ext
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+    volumes:
+      - ./data:/data
+      - ./backup-ext:/backup-ext
+    # Không mở cổng ứng dụng ra ngoài: chỉ Caddy truy cập được qua mạng nội bộ Docker.
+    expose:
+      - "48230"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - pos
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PR_DOMAIN: ${PR_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config

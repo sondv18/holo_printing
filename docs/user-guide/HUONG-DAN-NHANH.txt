@@ -1,0 +1,59 @@
+HOLO Printing - HƯỚNG DẪN NHANH
+==============================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Printing" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ ứng dụng; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome thay cửa sổ ứng dụng: chuột phải biểu tượng khay > Mở bằng
+     trình duyệt (hoặc Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên
+     chính máy này; máy khác/điện thoại muốn vào thì dùng bản cài máy chủ (VPS).
+   - Lần đầu: nhập tên tiệm, tạo tài khoản chủ tiệm (mật khẩu + mã PIN).
+
+2. QUẦY IN NHANH (F1)
+   - Mở ca: nhập tiền mặt đầu ca (bắt buộc trước khi thu tiền).
+   - Mỗi dòng in: chọn khổ (A4/A3/A5/khổ lớn), đen trắng hay màu, 1 hay 2 mặt,
+     loại giấy, số trang, số bản. Giá tự tính theo bậc số lượng trong Bảng giá in.
+   - Thêm gia công (đóng gáy, cán màng, cắt...) nếu có; ghi số tờ hỏng nếu in hỏng.
+   - Thu tiền mặt / chuyển khoản / thẻ, hoặc ghi nợ cho khách quen đã chọn.
+     Giấy trong kho tự trừ theo số tờ in, kể cả tờ hỏng.
+
+3. ĐƠN HẸN (menu In ấn > Đơn in)
+   - Tạo đơn: khách, hẹn trả, file khách (tên hoặc nơi lưu), cần duyệt mẫu hay không.
+   - Duyệt mẫu: ghi tên người bên khách đã duyệt. Chưa duyệt thì chưa in được.
+   - Ghi in: số bản đã in, tờ hỏng, máy in. In lại phải ghi lý do.
+   - Gia công > Xong > Giao hàng (giao từng phần được; lần giao cuối phải thu đủ
+     hoặc ghi nợ). Hủy đơn và chỉnh số lượng phải ghi lý do.
+   - Sau khi giao, xóa file khách ở nơi lưu rồi bấm "Đã xóa file khách".
+
+4. BÁN VĂN PHÒNG PHẨM
+   - Menu "Bán văn phòng phẩm": quét mã vạch hoặc gõ tên hàng (không cần dấu).
+   - Phím tắt: F2 đơn mới, F3 tìm hàng, F4 chọn khách, F8 giảm giá, F9 thanh toán.
+   - Giảm giá / ghi nợ vượt hạn mức / hủy: nếu vượt quyền, quản lý nhập PIN.
+
+5. SỐ ĐẾM MÁY & KẾT CA
+   - Menu "In ấn > Số đếm máy theo ca": ghi số đếm đầu ca và cuối ca từng máy photocopy.
+     Phần mềm so với số mặt in đã ghi; lệch nhiều là có bản in chưa ghi đơn.
+   - Menu "Ca làm việc" > Kết ca > nhập tiền mặt đếm thực tế. Lệch thì ghi chú.
+   - Phiếu kết ca được in, dữ liệu tự động sao lưu.
+
+6. HÀNG HÓA & KHO GIẤY
+   - Giấy là một sản phẩm (đơn vị Tờ, có thể thêm Ram = 500 Tờ). Gắn loại giấy
+     vào quy tắc giá trong Bảng giá in để tự trừ tồn.
+   - Nhập hàng: tạo phiếu > Xác nhận nhập kho (giá vốn tự tính bình quân).
+   - Kiểm kê: tạo phiếu, nhập số đếm, Chốt kiểm kê.
+
+7. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Hãy vào "Sao lưu & khôi phục" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác hoặc
+     thư mục OneDrive/Google Drive) để không mất dữ liệu khi hỏng ổ cứng.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\PrintingHoloAI\data
+
+8. MÁY IN
+   - In phiếu / hóa đơn im lặng dùng MÁY IN MẶC ĐỊNH của Windows: hãy đặt máy in hóa đơn
+     (58/80mm) làm mặc định. Chọn khổ giấy trong Cài đặt.
+
+9. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Phiếu in ra là phiếu nội bộ,
+   không phải hóa đơn điện tử theo quy định thuế.
