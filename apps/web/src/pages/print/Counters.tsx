@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { api, errMsg } from '../../lib/api.ts';
-import { dt } from '../../lib/format.ts';
+import { dt, num } from '../../lib/format.ts';
 import { t } from '../../lib/i18n.ts';
 import { toast, useApp } from '../../lib/store.ts';
 import { Alert, Badge, Button, Card, Input, PageHeader, Select, Table } from '../../components/ui.tsx';
@@ -38,10 +38,10 @@ export default function Counters() {
   const cell = (r: any, kind: 'open' | 'close') => {
     const value = kind === 'open' ? r.openReading : r.closeReading;
     const k = r.machineId + kind;
-    if (!isCurrent || !can('print.counter')) return value ?? '—';
+    if (!isCurrent || !can('print.counter')) return num(value);
     return (
       <div className="flex flex-wrap items-center justify-end gap-1">
-        <span className="tabular text-slate-500">{value ?? '—'}</span>
+        <span className="tabular text-slate-500">{num(value)}</span>
         <Input type="number" className="w-28" placeholder={t('Số đếm')} value={vals[k] ?? ''} onChange={(e) => setVals({ ...vals, [k]: e.target.value })} />
         {value !== null && vals[k] && <Input className="w-32" placeholder={t('Lý do sửa')} value={notes[k] ?? ''} onChange={(e) => setNotes({ ...notes, [k]: e.target.value })} />}
         <Button size="sm" disabled={!vals[k]} onClick={() => void save(r.machineId, kind)}>
@@ -85,8 +85,8 @@ export default function Counters() {
             { key: 'm', header: t('Máy'), primary: true, render: (r: any) => `${r.machineCode} · ${r.machineName}` },
             { key: 'o', header: t('Đầu ca'), align: 'right', render: (r: any) => cell(r, 'open') },
             { key: 'c', header: t('Cuối ca'), align: 'right', render: (r: any) => cell(r, 'close') },
-            { key: 'n', header: t('Máy đếm'), align: 'right', render: (r: any) => r.counted ?? '—' },
-            { key: 'r', header: t('Đã ghi trên đơn'), align: 'right', render: (r: any) => r.recordedImpressions },
+            { key: 'n', header: t('Máy đếm'), align: 'right', render: (r: any) => num(r.counted) },
+            { key: 'r', header: t('Đã ghi trên đơn'), align: 'right', render: (r: any) => num(r.recordedImpressions) },
             {
               key: 'g',
               header: t('Chênh lệch'),

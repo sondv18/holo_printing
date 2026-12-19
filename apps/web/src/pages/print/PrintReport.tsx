@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { Download } from 'lucide-react';
 import { api, download, errMsg } from '../../lib/api.ts';
-import { money, monthStartIso, todayIso } from '../../lib/format.ts';
+import { money, monthStartIso, num, todayIso } from '../../lib/format.ts';
 import { t } from '../../lib/i18n.ts';
 import { toast } from '../../lib/store.ts';
 import { Button, Card, PageHeader, Stat, Table } from '../../components/ui.tsx';
@@ -43,11 +43,11 @@ export default function PrintReport() {
               rowKey={(r: any) => r.code}
               columns={[
                 { key: 'n', header: t('Máy'), primary: true, render: (r: any) => `${r.code} · ${r.name}` },
-                { key: 'r', header: t('Lượt in'), align: 'right', render: (r: any) => r.runs },
-                { key: 'i', header: t('Số mặt in'), align: 'right', render: (r: any) => r.impressions },
-                { key: 'g', header: t('Tờ đạt'), align: 'right', render: (r: any) => r.goodSheets },
-                { key: 's', header: t('Tờ hỏng'), align: 'right', render: (r: any) => r.spoiledSheets },
-                { key: 'p', header: t('Bản in lại'), align: 'right', render: (r: any) => r.reprintCopies },
+                { key: 'r', header: t('Lượt in'), align: 'right', render: (r: any) => num(r.runs) },
+                { key: 'i', header: t('Số mặt in'), align: 'right', render: (r: any) => num(r.impressions) },
+                { key: 'g', header: t('Tờ đạt'), align: 'right', render: (r: any) => num(r.goodSheets) },
+                { key: 's', header: t('Tờ hỏng'), align: 'right', render: (r: any) => num(r.spoiledSheets) },
+                { key: 'p', header: t('Bản in lại'), align: 'right', render: (r: any) => num(r.reprintCopies) },
                 { key: 'k', header: t('Chi phí mực'), align: 'right', render: (r: any) => money(r.inkCostMinor) },
               ]}
             />
@@ -58,9 +58,9 @@ export default function PrintReport() {
               rowKey={(r: any) => r.paperName}
               columns={[
                 { key: 'n', header: t('Loại giấy'), primary: true, render: (r: any) => r.paperName },
-                { key: 'g', header: t('Tờ đạt'), align: 'right', render: (r: any) => r.goodSheets },
-                { key: 's', header: t('Tờ hỏng'), align: 'right', render: (r: any) => r.spoiledSheets },
-                { key: 'r', header: t('Tờ in lại'), align: 'right', render: (r: any) => r.reprintSheets },
+                { key: 'g', header: t('Tờ đạt'), align: 'right', render: (r: any) => num(r.goodSheets) },
+                { key: 's', header: t('Tờ hỏng'), align: 'right', render: (r: any) => num(r.spoiledSheets) },
+                { key: 'r', header: t('Tờ in lại'), align: 'right', render: (r: any) => num(r.reprintSheets) },
                 { key: 'c', header: t('Chi phí giấy'), align: 'right', render: (r: any) => money(r.costMinor) },
               ]}
             />
