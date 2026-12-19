@@ -18,7 +18,7 @@ export async function loadFacts(v: Viewer): Promise<Facts> {
     safe(() => apiGet<{ phone?: string | null; address?: string | null }>('/settings')),
     safe(() => apiGet<unknown[]>('/print/rules')),
     has('inventory.read') ? safe(() => apiGet<unknown[]>('/inventory/receipts?status=confirmed&limit=1')) : undefined,
-    safe(() => apiGet<{ rows?: unknown[] }>('/print/orders?status=all&limit=1')),
+    safe(() => apiGet<{ rows?: unknown[] }>('/print/orders?limit=1')),
   ]);
   return {
     storeInfo: settings ? !!(settings.phone?.trim() || settings.address?.trim()) : undefined,
