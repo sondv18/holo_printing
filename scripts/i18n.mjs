@@ -45,7 +45,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const lines = Object.entries(add)
       .filter(([, v]) => v)
       .map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`);
-    src = src.replace(/\n};\s*$/, `\n${lines.join('\n')}\n};\n`);
+    const end = src.lastIndexOf('\n};');
+    if (end < 0) throw new Error('Không tìm thấy cuối bảng dịch trong ' + target);
+    src = `${src.slice(0, end)}\n${lines.join('\n')}${src.slice(end)}`;
     fs.writeFileSync(target, src);
     console.log(`Đã thêm ${lines.length} câu.`);
   } else {

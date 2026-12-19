@@ -6,6 +6,8 @@ import {
   DEFAULT_PRINT_SETTINGS,
   PRINT_STATUS_LABELS,
   PRINT_TRANSITIONS,
+  businessDate,
+  startOfBusinessDay,
   calcPrintLine,
   impressionsOf,
   normalizeSearch,
@@ -1202,7 +1204,7 @@ export function printReport(ctx: AppContext, from: number, to: number) {
   };
 }
 
-export function printDashboard(ctx: AppContext) {
+export function printDashboard(ctx: AppContext, withMoney = true) {
   const now = ctx.now();
   const r = ctx.db.get<Row>(
     `SELECT COUNT(*) FILTER (WHERE status NOT IN ('delivered','cancelled')) AS active,
@@ -1219,7 +1221,39 @@ export function printDashboard(ctx: AppContext) {
     .filter((x) => x.paperStockSheets !== null && x.paperStockSheets < 500)
     .map((x) => ({ paperName: x.paperProductName ?? x.paperName, sheets: x.paperStockSheets! }));
   const uniq = [...new Map(lowPaper.map((x) => [x.paperName, x])).values()];
+  // Doanh thu in ghi nhận khi giao (đơn lấy ngay giao ngay); tiền thu theo phiếu thu trong ngày.
+  const tz = ctx.tz();
+  const dayFrom = startOfBusinessDay(now, tz);
+  const from7 = startOfBusinessDay(dayFrom - 6 * 86_400_000 + 3_600_000, tz);
+  const delivered = ctx.db.all<Row>(
+    "SELECT delivered_at, total_minor FROM print_orders WHERE store_id = ? AND status = 'delivered' AND delivered_at >= ? AND delivered_at <= ?",
+    ctx.storeId(),
+    from7,
+    now,
+  );
+  const byDay = new Map<string, { orders: number; netMinor: number }>();
+  for (const x of delivered) {
+    const k = businessDate(x.delivered_at as number, tz);
+    const v = byDay.get(k) ?? { orders: 0, netMinor: 0 };
+    v.orders++;
+    v.netMinor += x.total_minor as number;
+    byDay.set(k, v);
+  }
+  const todayKey = businessDate(now, tz);
+  const last7 = [...byDay.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => ({ key: k, label: `${k.slice(6, 8)}/${k.slice(4, 6)}/${k.slice(0, 4)}`, ...v }));
+  const pays = ctx.db.all<Row>(
+    'SELECT method, SUM(amount_minor) AS s FROM print_payments WHERE store_id = ? AND created_at >= ? AND created_at <= ? GROUP BY method',
+    ctx.storeId(),
+    dayFrom,
+    now,
+  );
+  const paymentsToday: Record<string, number> = {};
+  for (const x of pays) paymentsToday[x.method as string] = x.s as number;
   return {
+    today: withMoney ? { revenueMinor: byDay.get(todayKey)?.netMinor ?? 0, deliveredOrders: byDay.get(todayKey)?.orders ?? 0, paymentsByMethod: paymentsToday } : null,
+    last7: withMoney ? last7 : [],
     activeOrders: r.active as number,
     proofing: r.proofing as number,
     inProduction: r.production as number,

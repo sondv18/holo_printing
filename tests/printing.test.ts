@@ -388,6 +388,26 @@ describe('Đơn in qua API', () => {
     expect(y.statusCode).toBe(200);
   });
 
+  it('BR-26: tổng quan cộng doanh thu in khi giao, tiền theo hình thức; thợ in không thấy số tiền', async () => {
+    const s = await setup();
+    await openShift(admin, 0);
+    await admin.ok('POST', '/print/quick', { items: [{ ruleId: s.bw1, pages: 10, copies: 2, machineId: s.m1 }], payments: [{ method: 'bank_transfer', amountMinor: 10000 }] }, { 'idempotency-key': idem() });
+    // đơn hẹn chưa giao: chưa tính doanh thu, nhưng tiền cọc vẫn vào tiền thu trong ngày
+    const o = await admin.ok('POST', '/print/orders', { items: [{ ruleId: s.bw1, pages: 1, copies: 10 }] });
+    await admin.ok('POST', `/print/orders/${o.id}/payments`, { kind: 'deposit', method: 'cash', amountMinor: 2000 }, { 'idempotency-key': idem() });
+    const d = await admin.ok('GET', '/print/dashboard');
+    expect(d.today.revenueMinor).toBe(10000);
+    expect(d.today.deliveredOrders).toBe(1);
+    expect(d.today.paymentsByMethod).toEqual({ bank_transfer: 10000, cash: 2000 });
+    expect(d.last7).toHaveLength(1);
+    expect(d.last7[0].netMinor).toBe(10000);
+    const op = await makeUser('thoin2', 'operator', '1111');
+    const od = await op.ok('GET', '/print/dashboard');
+    expect(od.today).toBeNull();
+    expect(od.last7).toEqual([]);
+    expect(od.activeOrders).toBe(1);
+  });
+
   it('BR-27: dữ liệu mẫu có bảng giá, gia công, máy và một đơn chờ duyệt mẫu', async () => {
     await env.close();
     env = await makeEnv({ sample: true });

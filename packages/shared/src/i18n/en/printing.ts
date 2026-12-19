@@ -313,6 +313,12 @@ const printing: Record<string, string> = {
   "Đơn đã xong, chỉ ghi được in lại": "The order is done; only reprints can be recorded",
   "Đầu ca": "Shift start",
   "Đặt cọc": "Deposit",
+  "Doanh thu 7 ngày (in + văn phòng phẩm)": "Revenue last 7 days (printing + stationery)",
+  "Doanh thu in hôm nay": "Printing revenue today",
+  "Lãi gộp văn phòng phẩm": "Stationery gross profit",
+  "Văn phòng phẩm bán chạy hôm nay": "Top stationery today",
+  "Văn phòng phẩm hôm nay": "Stationery today",
+  "{n} đơn in đã giao": "{n} print orders delivered",
 };
 
 export default printing;

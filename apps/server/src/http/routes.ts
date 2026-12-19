@@ -723,7 +723,7 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext, opts
     return printing.markFilePurged(ctx, A(req), p(req).id!);
   });
   app.get(`${base}/print/files-due`, async () => printing.filesDue(ctx));
-  app.get(`${base}/print/dashboard`, async () => printing.printDashboard(ctx));
+  app.get(`${base}/print/dashboard`, async (req) => printing.printDashboard(ctx, A(req).permissions.has('reports.view')));
 
   // ---------- In ấn: số đếm máy theo ca
   app.post(`${base}/print/counters`, async (req) => {

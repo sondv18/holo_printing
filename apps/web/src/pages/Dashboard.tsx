@@ -16,6 +16,18 @@ export default function Dashboard() {
   const pd = useQuery({ queryKey: ['print-dashboard'], queryFn: () => api.get<any>('/print/dashboard'), refetchInterval: 60_000 });
   const d = q.data;
   const p = pd.data;
+  // Doanh thu 7 ngày và tiền theo hình thức: cộng tiền in (ghi nhận khi giao) với bán văn phòng phẩm.
+  const last7 = (() => {
+    const m = new Map<string, { key: string; label: string; netMinor: number }>();
+    for (const r of [...(d?.last7 ?? []), ...(p?.last7 ?? [])]) {
+      const v = m.get(r.key) ?? { key: r.key, label: r.label, netMinor: 0 };
+      v.netMinor += r.netMinor;
+      m.set(r.key, v);
+    }
+    return [...m.values()].sort((a, b) => a.key.localeCompare(b.key));
+  })();
+  const byPayment: Record<string, number> = { ...(d?.today?.byPayment ?? {}) };
+  for (const [k, v] of Object.entries((p?.today?.paymentsByMethod ?? {}) as Record<string, number>)) byPayment[k] = (byPayment[k] ?? 0) + v;
 
   return (
     <div>
@@ -79,17 +91,20 @@ export default function Dashboard() {
         </Card>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 lg:gap-4 lg:grid-cols-4">
-            <Stat label={t('Doanh thu thuần hôm nay')} value={money(d.today.netMinor)} sub={t('{orders} đơn · giảm giá {discount}', { orders: d.today.orders, discount: money(d.today.discountMinor) })} />
-            <Stat label={t('Lãi gộp hôm nay')} value={money(d.today.grossProfitMinor)} sub={t('Giá vốn {amount}', { amount: money(d.today.cogsMinor) })} tone="green" />
+          <div className="grid grid-cols-2 gap-2 lg:gap-4 lg:grid-cols-5">
+            {p?.today && (
+              <Stat label={t('Doanh thu in hôm nay')} value={money(p.today.revenueMinor)} sub={t('{n} đơn in đã giao', { n: p.today.deliveredOrders })} tone="green" />
+            )}
+            <Stat label={t('Văn phòng phẩm hôm nay')} value={money(d.today.netMinor)} sub={t('{orders} đơn · giảm giá {discount}', { orders: d.today.orders, discount: money(d.today.discountMinor) })} />
+            <Stat label={t('Lãi gộp văn phòng phẩm')} value={money(d.today.grossProfitMinor)} sub={t('Giá vốn {amount}', { amount: money(d.today.cogsMinor) })} tone="green" />
             <Stat label={t('Bán ghi nợ hôm nay')} value={money(d.today.debtSoldMinor)} sub={t('Tổng nợ khách: {amount}', { amount: money(d.debtTotalMinor) })} />
             <Stat label={t('Đơn hủy hôm nay')} value={d.today.voidedCount} sub={money(d.today.voidedTotalMinor)} tone={d.today.voidedCount ? 'red' : undefined} />
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card title={t('Doanh thu 7 ngày')}>
-              <Bars rows={d.last7} />
+            <Card title={t('Doanh thu 7 ngày (in + văn phòng phẩm)')}>
+              <Bars rows={last7} />
             </Card>
-            <Card title={t('Bán chạy hôm nay')}>
+            <Card title={t('Văn phòng phẩm bán chạy hôm nay')}>
               {d.top.length === 0 ? (
                 <div className="text-sm text-slate-400">{t('Chưa có đơn hàng')}</div>
               ) : (
@@ -108,13 +123,13 @@ export default function Dashboard() {
             </Card>
             <Card title={t('Theo hình thức thanh toán')}>
               <div className="space-y-1 text-sm">
-                {Object.entries(d.today.byPayment as Record<string, number>).map(([k, v]) => (
+                {Object.entries(byPayment).map(([k, v]) => (
                   <div key={k} className="flex justify-between">
                     <span>{t(({ cash: 'Tiền mặt', bank_transfer: 'Chuyển khoản', card: 'Thẻ' } as Record<string, string>)[k] ?? k)}</span>
                     <span className="tabular">{money(v)}</span>
                   </div>
                 ))}
-                {!Object.keys(d.today.byPayment).length && <div className="text-slate-400">{t('Chưa có')}</div>}
+                {!Object.keys(byPayment).length && <div className="text-slate-400">{t('Chưa có')}</div>}
               </div>
             </Card>
             <Card title={t('Sắp hết / hết hàng')}>
