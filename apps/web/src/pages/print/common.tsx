@@ -225,8 +225,8 @@ export function FinishingsEditor({ fins, setFins, finishings, calc }: { fins: Fi
       {fins.map((f, i) => {
         const l = calc.finLines[i];
         return (
-          <div key={f.key} className="flex flex-wrap items-center gap-2">
-            <Select className="w-56" value={f.serviceId} onChange={(e) => up(f.key, { serviceId: e.target.value })}>
+          <div key={f.key} className="grid grid-cols-[minmax(0,1fr)_5.5rem_auto_auto] items-center gap-2">
+            <Select value={f.serviceId} onChange={(e) => up(f.key, { serviceId: e.target.value })}>
               {finishings.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.name} · {money(s.unitPriceMinor)} / {finModeLabel(s.mode)}
@@ -236,11 +236,10 @@ export function FinishingsEditor({ fins, setFins, finishings, calc }: { fins: Fi
             <Input
               type="number"
               min={1}
-              className="w-24"
               value={f.auto ? (l?.qty ?? '') : (f.qty ?? '')}
               onChange={(e) => up(f.key, { auto: false, qty: e.target.value ? Math.max(1, Math.floor(Number(e.target.value))) : null })}
             />
-            <span className="tabular text-sm font-semibold">{money(l?.amountMinor ?? 0)}</span>
+            <span className="min-w-24 text-right tabular text-sm font-semibold">{money(l?.amountMinor ?? 0)}</span>
             <Button variant="ghost" size="sm" onClick={() => setFins(fins.filter((x) => x.key !== f.key))} aria-label={t('Xóa dòng')}>
               <Trash2 size={16} />
             </Button>

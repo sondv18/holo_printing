@@ -6,6 +6,8 @@ import { formatNumber, parseMoney, parseQty, formatQty } from '@printing/shared'
 import { t } from '../lib/i18n.ts';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
+/** Ô nhập / chọn mặc định rộng hết dòng; nếu nơi dùng đã đặt độ rộng (w-*) thì không thêm w-full, tránh hai lớp đè nhau. */
+const fullWidth = (className?: string) => (/(^|\s)(w-|max-w-)/.test(className ?? '') ? '' : 'w-full');
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline';
 const VARIANTS: Record<Variant, string> = {
@@ -38,7 +40,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
   return (
     <input
       ref={ref}
-      className={cx('h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100', className)}
+      className={cx('h-10', fullWidth(className), 'rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100', className)}
       {...rest}
     />
   );
@@ -50,7 +52,7 @@ export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cx('h-10 w-full rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500', className)} {...rest}>
+    <select className={cx('h-10', fullWidth(className), 'rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500', className)} {...rest}>
       {children}
     </select>
   );
