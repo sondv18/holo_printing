@@ -43,16 +43,17 @@ export default function Reports() {
       <PageHeader
         title={t('Báo cáo')}
         actions={
-          <>
+          <div data-tour="reports-export" className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => void exp('xlsx')}>
               <FileSpreadsheet size={16} /> Excel
             </Button>
             <Button variant="outline" onClick={() => void exp('csv')}>
               <FileText size={16} /> CSV
             </Button>
-          </>
+          </div>
         }
       />
+      <div data-tour="reports-tabs">
       <Tabs
         value={kind}
         onChange={setKind}
@@ -62,8 +63,9 @@ export default function Reports() {
           { value: 'voids', label: t('Đơn hủy') },
         ]}
       />
+      </div>
       {kind !== 'debts' && (
-        <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div data-tour="reports-filter" className="mb-4 flex flex-wrap items-center gap-3">
           <DateRange value={range} onChange={setRange} />
           {kind === 'revenue' && (
             <Select className="w-56" value={groupBy} onChange={(e) => setGroupBy(e.target.value)}>
@@ -77,7 +79,7 @@ export default function Reports() {
         </div>
       )}
       {kind === 'revenue' && s && (
-        <div className="mb-4 grid grid-cols-2 gap-2 lg:gap-4 lg:grid-cols-4">
+        <div data-tour="reports-stats" className="mb-4 grid grid-cols-2 gap-2 lg:gap-4 lg:grid-cols-4">
           <Stat label={t('Doanh thu thuần')} value={money(s.netMinor)} sub={t('{orders} đơn · gộp {gross} · giảm {discount}', { orders: s.orders, gross: money(s.grossMinor), discount: money(s.discountMinor) })} />
           <Stat label={t('Lãi gộp')} value={money(s.grossProfitMinor)} sub={t('Giá vốn {amount}', { amount: money(s.cogsMinor) })} tone="green" />
           <Stat label={t('Bán ghi nợ')} value={money(s.debtSoldMinor)} sub={Object.entries(s.byPayment as Record<string, number>).map(([k, v]) => `${t(METHOD_LABEL[k] ?? k)} ${money(v)}`).join(' · ')} />

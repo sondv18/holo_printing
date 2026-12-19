@@ -21,17 +21,17 @@ export default function PrintReport() {
       <PageHeader
         title={t('Báo cáo in')}
         actions={
-          <Button variant="secondary" onClick={() => void download(`/print/report?${rangeQs(range)}&format=xlsx`, 'bao-cao-in.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
+          <Button data-tour="print-report-export" variant="secondary" onClick={() => void download(`/print/report?${rangeQs(range)}&format=xlsx`, 'bao-cao-in.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
             <Download size={16} /> {t('Xuất Excel')}
           </Button>
         }
       />
-      <div className="mb-4">
+      <div data-tour="print-report-filter" className="mb-4">
         <DateRange value={range} onChange={setRange} />
       </div>
       {d && (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+          <div data-tour="print-report-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
             <Stat label={t('Doanh thu in')} value={money(d.summary.revenueMinor)} sub={t('{n} đơn · {w} lấy ngay · {r} gấp', { n: d.summary.orderCount, w: d.summary.walkinCount, r: d.summary.rushCount })} />
             <Stat label={t('Chi phí giấy, mực, gia công')} value={money(d.summary.costMinor)} />
             <Stat label={t('Lãi gộp in')} value={money(d.summary.profitMinor)} tone="green" />

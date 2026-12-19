@@ -10,6 +10,7 @@ import { QrImage } from '../components/QrImage.tsx';
 import { ChangePassword } from './Users.tsx';
 import { Alert, Button, Card, Checkbox, Field, Input, MoneyInput, PageHeader, Select, Textarea } from '../components/ui.tsx';
 import { Appearance } from '../components/Appearance.tsx';
+import { OnboardingSettingsCard } from '../onboarding/index.ts';
 
 export default function Settings() {
   const can = useApp((s) => s.can);
@@ -26,6 +27,7 @@ export default function Settings() {
       <div className="space-y-4">
         <PageHeader title={t('Cài đặt')} />
         <Appearance />
+        <OnboardingSettingsCard />
         <ChangePassword />
       </div>
     );
@@ -50,13 +52,14 @@ export default function Settings() {
       <PageHeader
         title={t('Cài đặt')}
         actions={
-          <Button onClick={() => void save()} loading={busy}>
+          <Button data-tour="settings-save" onClick={() => void save()} loading={busy}>
             {t('Lưu cài đặt')}
           </Button>
         }
       />
       <div className="grid gap-4 lg:grid-cols-2">
         <Appearance />
+        <div data-tour="settings-store">
         <Card title={t('Thông tin cửa hàng (in trên hóa đơn)')}>
           <div className="space-y-3">
             <Field label={t('Tên cửa hàng')}>
@@ -79,6 +82,8 @@ export default function Settings() {
             <div className="text-xs text-slate-500">{t('Múi giờ cửa hàng: {tz} (lấy theo máy tính lúc thiết lập).', { tz: f.timezone })}</div>
           </div>
         </Card>
+        </div>
+        <div data-tour="settings-print">
         <Card title={t('In hóa đơn')}>
           <div className="space-y-3">
             <Field label={t('Khổ giấy hóa đơn')}>
@@ -94,6 +99,8 @@ export default function Settings() {
             <Checkbox checked={f.showQrOnReceipt} onChange={(v) => setF({ ...f, showQrOnReceipt: v })} label={t('In mã VietQR trên hóa đơn (để khách chuyển khoản)')} />
           </div>
         </Card>
+        </div>
+        <OnboardingSettingsCard />
         <Card title={t('Tài khoản nhận chuyển khoản (VietQR)')}>
           <div className="space-y-3">
             <Field label={t('Ngân hàng')}>

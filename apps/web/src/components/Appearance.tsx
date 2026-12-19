@@ -13,6 +13,7 @@ export function Appearance() {
   const [menu, setMn] = useState<MenuKey>(getMenu);
   const navLayout = useApp((s) => s.navLayout);
   return (
+    <div data-tour="settings-appearance">
     <Card title={t('Giao diện')}>
       <div className="space-y-5">
         <Switch
@@ -103,5 +104,6 @@ export function Appearance() {
         <p className="text-xs text-slate-500">{t('Áp dụng ngay và lưu riêng trên máy này; mỗi máy, mỗi điện thoại có thể chọn khác nhau.')}</p>
       </div>
     </Card>
+    </div>
   );
 }

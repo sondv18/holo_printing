@@ -28,6 +28,7 @@ export default function Products() {
   return (
     <div>
       <PageHeader title={t('Sản phẩm')} />
+      <div data-tour="products-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -37,6 +38,7 @@ export default function Products() {
           { value: 'units', label: t('Đơn vị tính') },
         ]}
       />
+      </div>
       {tab === 'products' && <ProductList canWrite={can('products.write')} />}
       {tab === 'categories' && <Categories canWrite={can('products.write')} />}
       {tab === 'units' && <Units canWrite={can('products.write')} />}
@@ -58,7 +60,7 @@ function ProductList({ canWrite }: { canWrite: boolean }) {
   });
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="products-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <Input
           className="w-72"
           placeholder={t('Tìm tên (không dấu), mã, mã vạch…')}
@@ -84,10 +86,10 @@ function ProductList({ canWrite }: { canWrite: boolean }) {
         <div className="ml-auto flex gap-2">
           {canWrite && (
             <>
-              <Button variant="outline" onClick={() => setImporting(true)}>
+              <Button data-tour="products-import" variant="outline" onClick={() => setImporting(true)}>
                 <Upload size={16} /> {t('Nhập từ Excel')}
               </Button>
-              <Button onClick={() => setEdit('new')}>
+              <Button data-tour="products-add" onClick={() => setEdit('new')}>
                 <Plus size={16} /> {t('Thêm sản phẩm')}
               </Button>
             </>
@@ -243,7 +245,7 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
         </>
       }
     >
-      <div className="space-y-4">
+      <div data-tour="product-form" className="space-y-4">
         <div className="grid gap-3 md:grid-cols-4">
           <Field label={t('Tên sản phẩm *')} className="md:col-span-2">
             <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} />

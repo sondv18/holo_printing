@@ -63,7 +63,7 @@ export default function Counters() {
           </Alert>
         </div>
       )}
-      <div className="mb-3 flex flex-wrap items-center gap-3">
+      <div data-tour="counters-filter" className="mb-3 flex flex-wrap items-center gap-3">
         <DateRange value={range} onChange={setRange} />
         <Select className="w-80" value={sid} onChange={(e) => setShiftId(e.target.value)}>
           {cur.data && <option value={cur.data.id}>{t('Ca hiện tại · {name}', { name: cur.data.cashierName })}</option>}
@@ -76,6 +76,7 @@ export default function Counters() {
             ))}
         </Select>
       </div>
+      <div data-tour="counters-table">
       <Card>
         <Table
           rows={rec.data ?? []}
@@ -96,6 +97,7 @@ export default function Counters() {
           ]}
         />
       </Card>
+      </div>
     </div>
   );
 }

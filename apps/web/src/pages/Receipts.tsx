@@ -25,7 +25,7 @@ export default function Receipts() {
         title={t('Nhập hàng')}
         actions={
           can('inventory.receive') && (
-            <Button onClick={() => setOpen('new')}>
+            <Button data-tour="receipts-new" onClick={() => setOpen('new')}>
               <Plus size={16} /> {t('Tạo phiếu nhập')}
             </Button>
           )
@@ -39,6 +39,7 @@ export default function Receipts() {
           <option value="cancelled">{t('Đã hủy')}</option>
         </Select>
       </div>
+      <div data-tour="receipts-list">
       <Table
         rows={list.data ?? []}
         rowKey={(r) => r.id}
@@ -52,6 +53,7 @@ export default function Receipts() {
           { key: 'st', header: '', render: (r) => <Badge color={STATUS[r.status]?.[1]}>{STATUS[r.status] ? t(STATUS[r.status]![0]) : r.status}</Badge> },
         ]}
       />
+      </div>
       {open && <ReceiptEditor id={open === 'new' ? null : open} onClose={() => setOpen(null)} />}
     </div>
   );

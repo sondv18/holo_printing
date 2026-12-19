@@ -224,5 +224,7 @@ const en: Record<string, string> = {
   'Giá trị': 'Value',
   'Người hủy/duyệt': 'Voided/approved by',
   'Lý do': 'Reason',
+  // Mục menu trang Hướng dẫn (module apps/web/src/onboarding)
+  'Hướng dẫn': 'Guide',
 };
 export default en;

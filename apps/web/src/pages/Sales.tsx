@@ -38,6 +38,7 @@ export default function Sales() {
           <option value="voided">{t('Đã hủy')}</option>
         </Select>
       </div>
+      <div data-tour="sales-list">
       <Table
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
@@ -52,6 +53,7 @@ export default function Sales() {
           { key: 'st', header: '', render: (r) => (r.status === 'voided' ? <Badge color="red">{t('Đã hủy')}</Badge> : <Badge color="green">{t('Hoàn thành')}</Badge>) },
         ]}
       />
+      </div>
       <Pager total={list.data?.total ?? 0} limit={50} offset={offset} onChange={setOffset} />
       {openId && <SaleDetail id={openId} onClose={() => setOpenId(null)} />}
     </div>

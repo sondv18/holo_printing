@@ -112,20 +112,27 @@ export default function QuickPrint() {
       )}
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
+          <div data-tour="quick-items">
           <Card title={t('Dòng in')}>
             <ItemsEditor items={items} setItems={setItems} rules={cat.rules} machines={cat.machines} calc={calc} showSpoiled />
           </Card>
+          </div>
+          <div data-tour="quick-finishings">
           <Card title={t('Gia công')}>
             <FinishingsEditor fins={fins} setFins={setFins} finishings={cat.fins} calc={calc} />
           </Card>
+          </div>
         </div>
         <div className="space-y-4">
+          <div data-tour="quick-customer">
           <Card title={t('Khách hàng')}>
             <CustomerSelect value={customer} onChange={setCustomer} />
             <Field label={t('File / nguồn tài liệu (không bắt buộc)')} className="mt-3">
               <Input value={fileRef} placeholder={t('vd. cv.pdf qua Zalo')} onChange={(e) => setFileRef(e.target.value)} />
             </Field>
           </Card>
+          </div>
+          <div data-tour="quick-pay">
           <Card title={t('Thanh toán')}>
             <TotalsBox calc={calc} discount={discount ?? 0} rush={false} />
             {can('sales.discount') && (
@@ -167,6 +174,7 @@ export default function QuickPrint() {
               {asDebt ? t('Ghi nợ {amount}', { amount: money(total) }) : t('Thu {amount}', { amount: money(total) })}
             </Button>
           </Card>
+          </div>
         </div>
       </div>
     </div>

@@ -84,7 +84,7 @@ export default function PrintOrderDetail() {
       )}
 
       {!closed && (
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div data-tour="order-actions" className="mb-4 flex flex-wrap gap-2">
           {o.needsProof && !o.proofApprovedAt && ['received', 'proofing'].includes(o.status) && can('print.create') && <Button onClick={() => setDlg({ kind: 'proof' })}>{t('Khách đã duyệt mẫu')}</Button>}
           {can('print.produce') &&
             next.map((s) => (
@@ -119,6 +119,7 @@ export default function PrintOrderDetail() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
+          <div data-tour="order-items">
           <Card title={t('Dòng in')}>
             <Table
               rows={o.items}
@@ -182,6 +183,7 @@ export default function PrintOrderDetail() {
               </div>
             )}
           </Card>
+          </div>
 
           <Card title={t('Sản lượng đã ghi')}>
             <Table
@@ -261,6 +263,7 @@ export default function PrintOrderDetail() {
             {o.note && <Info label={t('Ghi chú')} v={o.note} />}
           </Card>
 
+          <div data-tour="order-money">
           <Card title={t('Tiền')}>
             <Money l={t('Tiền in')} v={o.printSubtotalMinor} />
             <Money l={t('Gia công')} v={o.finishingSubtotalMinor} />
@@ -301,6 +304,7 @@ export default function PrintOrderDetail() {
               </div>
             )}
           </Card>
+          </div>
         </div>
       </div>
 

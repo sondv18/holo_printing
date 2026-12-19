@@ -12,6 +12,7 @@ import { t } from './lib/i18n.ts';
 import { LoginPage } from './pages/Login.tsx';
 import { SetupPage } from './pages/Setup.tsx';
 import { PosPage } from './pages/pos/PosPage.tsx';
+import { OnboardingProvider } from './onboarding/index.ts';
 
 const Dashboard = lazy(() => import('./pages/Dashboard.tsx'));
 const Shifts = lazy(() => import('./pages/Shifts.tsx'));
@@ -29,6 +30,7 @@ const Users = lazy(() => import('./pages/Users.tsx'));
 const Settings = lazy(() => import('./pages/Settings.tsx'));
 const Backup = lazy(() => import('./pages/Backup.tsx'));
 const About = lazy(() => import('./pages/About.tsx'));
+const Guide = lazy(() => import('./onboarding/components.tsx'));
 const PrintSale = lazy(() => import('./print/PrintSale.tsx'));
 const PrintShift = lazy(() => import('./print/PrintShift.tsx'));
 const PrintDebt = lazy(() => import('./print/PrintDebt.tsx'));
@@ -140,16 +142,18 @@ export function App() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/backup" element={<Backup />} />
         <Route path="/about" element={<About />} />
+        <Route path="/guide" element={<Guide />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   );
-  if (isPrint) return routes;
+  // Hướng dẫn / product tour (module độc lập, xem docs/onboarding.md)
+  if (isPrint) return <OnboardingProvider>{routes}</OnboardingProvider>;
   return (
-    <>
+    <OnboardingProvider>
       <Layout>{routes}</Layout>
       <GlobalDialogs />
       <Toasts />
-    </>
+    </OnboardingProvider>
   );
 }

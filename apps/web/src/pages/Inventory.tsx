@@ -27,12 +27,12 @@ export default function Inventory() {
           </Button>
         }
       />
-      <div className="mb-4 grid grid-cols-3 gap-2 lg:gap-4">
+      <div data-tour="inventory-stats" className="mb-4 grid grid-cols-3 gap-2 lg:gap-4">
         <Stat label={t('Số mặt hàng')} value={list.data?.items.length ?? 0} />
         <Stat label={t('Giá trị tồn (giá vốn bình quân)')} value={money(list.data?.totalValueMinor ?? 0)} />
         <Stat label={t('Hết / âm tồn')} value={list.data?.items.filter((i) => i.qtyMilli <= 0).length ?? 0} tone="red" />
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-3">
+      <div data-tour="inventory-filter" className="mb-3 flex flex-wrap items-center gap-3">
         <Input className="w-72" placeholder={t('Tìm sản phẩm…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-48" value={cat} onChange={(e) => setCat(e.target.value)}>
           <option value="">{t('Tất cả danh mục')}</option>

@@ -15,7 +15,7 @@ export function collectKeys(dir = path.join(root, 'apps/web/src')) {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, f.name);
       if (f.isDirectory()) walk(p);
-      else if (/\.(tsx?|mjs)$/.test(f.name)) {
+      else if (/\.(tsx?|mjs)$/.test(f.name) && !/\.test\.tsx?$/.test(f.name)) {
         const src = fs.readFileSync(p, 'utf8');
         for (const m of src.matchAll(/\bt\(\s*'((?:[^'\\]|\\.)+)'/g)) keys.add(m[1].replace(/\\(.)/g, '$1'));
       }

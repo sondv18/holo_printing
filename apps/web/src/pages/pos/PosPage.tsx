@@ -14,6 +14,7 @@ import { t } from '../../lib/i18n.ts';
 import { LangSwitch } from '../../components/LangSwitch.tsx';
 import { CustomerBox, type CustomerLite } from './CustomerPicker.tsx';
 import { PaymentDialog } from './PaymentDialog.tsx';
+import { TourHelpButton } from '../../onboarding/index.ts';
 
 /** Tên đơn tạm mặc định do máy chủ đặt ("Đơn 3") hiển thị theo ngôn ngữ; tên người dùng tự đặt giữ nguyên. */
 const draftName = (label: string | null) => {
@@ -290,7 +291,7 @@ export function PosPage() {
       {/* Tabs đơn tạm */}
       <div className="theme-fixed menu-surface pos-tabbar no-print flex items-end bg-slate-800">
         {/* Vùng tab cuộn ngang riêng; nút ngôn ngữ nằm ngoài để danh sách thả xuống không bị cắt */}
-        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-2 pt-2">
+        <div data-tour="pos-drafts" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-2 pt-2">
         {drafts.map((d) => (
           <div
             key={d.id}
@@ -318,6 +319,9 @@ export function PosPage() {
           <Plus size={16} /> {t('Đơn mới')} <Kbd>F2</Kbd>
         </button>
         </div>
+        <div className="shrink-0 self-center px-1 pt-2">
+          <TourHelpButton />
+        </div>
         {/* Máy tính: màn bán hàng không có thanh trên, đặt chọn ngôn ngữ ở góc phải thanh tab */}
         {!horizontal && (
           <div className="hidden shrink-0 self-center px-2 pt-2 lg:block">
@@ -330,7 +334,7 @@ export function PosPage() {
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2 lg:grid lg:grid-cols-[1fr_380px] lg:gap-3 lg:overflow-hidden lg:p-3">
         {/* Cột trái: tìm + giỏ hàng */}
         <div className="flex flex-col gap-2 lg:min-h-0 lg:gap-3">
-          <div className="relative">
+          <div data-tour="pos-search" className="relative">
             <Search className="absolute left-3 top-3.5 text-slate-400" size={20} />
             <input
               ref={searchRef}
@@ -399,7 +403,7 @@ export function PosPage() {
           </div>
 
           {/* Điện thoại: mỗi dòng hàng một thẻ */}
-          <div className="space-y-2 lg:hidden">
+          <div data-tour="pos-cart" className="space-y-2 lg:hidden">
             {items.length === 0 && <div className="rounded-xl border border-slate-200 bg-white py-10 text-center text-sm text-slate-400">{t('Quét mã vạch hoặc tìm sản phẩm để thêm vào đơn')}</div>}
             {items.map((it) => {
               const lowStock = it.qtyOnHandMilli < it.qtyMilli * it.factor;
@@ -440,7 +444,7 @@ export function PosPage() {
               );
             })}
           </div>
-          <div className="hidden min-h-0 flex-1 overflow-y-auto rounded-xl border border-slate-200 bg-white lg:block">
+          <div data-tour="pos-cart" className="hidden min-h-0 flex-1 overflow-y-auto rounded-xl border border-slate-200 bg-white lg:block">
             <table className="w-full text-sm">
               <thead className="sticky top-0 z-10 bg-slate-50 text-left text-xs uppercase text-slate-500">
                 <tr>
@@ -504,7 +508,7 @@ export function PosPage() {
               </tbody>
             </table>
           </div>
-          <div className="hidden flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 lg:flex">
+          <div data-tour="pos-shortcuts" className="hidden flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 lg:flex">
             <span>
               <Kbd>F2</Kbd> {t('đơn mới')}
             </span>
@@ -535,13 +539,15 @@ export function PosPage() {
 
         {/* Cột phải: khách + tổng tiền */}
         <div className="flex flex-col gap-2 lg:min-h-0 lg:gap-3">
-          <CustomerBox
-            customer={active?.customer ?? null}
-            wholesale={wholesale}
-            openSignal={custOpen}
-            disabled={!active || busy}
-            onPick={(c) => setCustomer(c)}
-          />
+          <div data-tour="pos-customer">
+            <CustomerBox
+              customer={active?.customer ?? null}
+              wholesale={wholesale}
+              openSignal={custOpen}
+              disabled={!active || busy}
+              onPick={(c) => setCustomer(c)}
+            />
+          </div>
 
           {repriceable && (
             <Alert kind="warn">
@@ -552,7 +558,7 @@ export function PosPage() {
             </Alert>
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div data-tour="pos-totals" className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="space-y-2 text-sm">
               <Row label={t('Tổng tiền hàng ({n} dòng)', { n: items.length })} value={money(active?.totals.grossMinor ?? 0)} />
               <Row label={t('Giảm giá dòng')} value={money((active?.totals.discountMinor ?? 0) - (active?.orderDiscountMinor ?? 0))} />
@@ -569,13 +575,13 @@ export function PosPage() {
             </div>
           </div>
 
-          <div className="hidden lg:block">
+          <div data-tour="pos-pay" className="hidden lg:block">
             <Button size="lg" className="h-16 w-full text-xl" disabled={!items.length || busy} onClick={() => setDlg('pay')}>
               {t('Thanh toán')} <Kbd>F9</Kbd>
             </Button>
           </div>
           <div className="flex gap-2 lg:mt-auto">
-            <Button variant="outline" className="flex-1" onClick={() => void reprintLast()}>
+            <Button data-tour="pos-reprint" variant="outline" className="flex-1" onClick={() => void reprintLast()}>
               <Printer size={16} /> {t('In lại đơn trước')}<span className="hidden lg:inline"> (F10)</span>
             </Button>
           </div>
@@ -588,7 +594,7 @@ export function PosPage() {
           <div className="text-xs text-slate-500">{t('Khách cần trả · {n} dòng', { n: items.length })}</div>
           <div className="truncate text-xl font-bold text-brand-700 tabular">{money(active?.totals.totalMinor ?? 0)}</div>
         </div>
-        <Button size="lg" className="h-12 px-6" disabled={!items.length || busy} onClick={() => setDlg('pay')}>
+        <Button data-tour="pos-pay" size="lg" className="h-12 px-6" disabled={!items.length || busy} onClick={() => setDlg('pay')}>
           {t('Thanh toán')}
         </Button>
       </div>
@@ -762,7 +768,8 @@ function OpenShiftPanel({ onOpened }: { onOpened: () => void }) {
   };
   return (
     <div className="flex h-full items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow">
+      <TourHelpButton floating />
+      <div data-tour="pos-open-shift" className="w-full max-w-md rounded-2xl bg-white p-8 shadow">
         <h2 className="text-xl font-bold">{t('Mở ca bán hàng')}</h2>
         <p className="mb-4 text-sm text-slate-500">{t('Cần mở ca trước khi bán. Nhập số tiền mặt đang có trong két.')}</p>
         {can('shifts.open_close') ? (

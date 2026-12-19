@@ -18,6 +18,7 @@ export default function PrintPricing() {
   return (
     <div>
       <PageHeader title={t('Bảng giá in')}>{t('Giá theo khổ giấy, màu, số mặt, loại giấy và bậc số lượng trang; gia công cộng thêm.')}</PageHeader>
+      <div data-tour="pricing-tabs">
       <Tabs
         value={tab}
         onChange={setTab}
@@ -28,6 +29,7 @@ export default function PrintPricing() {
           { value: 'settings', label: t('Cài đặt in') },
         ]}
       />
+      </div>
       <div className="mt-4">
         {tab === 'rules' && <Rules />}
         {tab === 'finishings' && <Finishings />}
@@ -68,7 +70,7 @@ function Rules() {
   return (
     <div>
       {can('print.pricing') && (
-        <Button className="mb-3" onClick={() => setEdit({ name: '', paperSize: 'A4', colorMode: 'bw', sides: 1, paperName: '', paperProductId: '', tiers: [{ minPages: 1, unitPriceMinor: 500 }], active: true })}>
+        <Button data-tour="pricing-add" className="mb-3" onClick={() => setEdit({ name: '', paperSize: 'A4', colorMode: 'bw', sides: 1, paperName: '', paperProductId: '', tiers: [{ minPages: 1, unitPriceMinor: 500 }], active: true })}>
           <Plus size={16} /> {t('Thêm bảng giá')}
         </Button>
       )}

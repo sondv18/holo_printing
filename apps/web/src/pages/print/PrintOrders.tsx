@@ -36,14 +36,14 @@ export default function PrintOrders() {
               </Button>
             )}
             {can('print.create') && (
-              <Button onClick={() => setCreating(true)}>
+              <Button data-tour="orders-new" onClick={() => setCreating(true)}>
                 <Plus size={16} /> {t('Nhận đơn in')}
               </Button>
             )}
           </>
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-3">
+      <div data-tour="orders-filter" className="mb-3 flex flex-wrap items-center gap-3">
         <Select className="w-48" value={status} onChange={(e) => { setStatus(e.target.value); setOffset(0); }}>
           <option value="active">{t('Đang xử lý')}</option>
           <option value="all">{t('Tất cả')}</option>
@@ -57,6 +57,7 @@ export default function PrintOrders() {
         <Checkbox checked={rush} onChange={setRush} label={t('Chỉ đơn gấp')} />
         <Checkbox checked={overdue} onChange={setOverdue} label={t('Quá hẹn')} />
       </div>
+      <div data-tour="orders-list">
       <Table
         rows={list.data?.rows ?? []}
         rowKey={(r: any) => r.id}
@@ -81,6 +82,7 @@ export default function PrintOrders() {
           { key: 'b', header: t('Còn lại'), align: 'right', render: (r: any) => <span className={r.balanceMinor > 0 ? 'text-amber-700' : ''}>{money(r.balanceMinor)}</span> },
         ]}
       />
+      </div>
       <Pager total={list.data?.total ?? 0} limit={50} offset={offset} onChange={setOffset} />
       {creating && <NewOrderModal onClose={() => setCreating(false)} onCreated={(id) => nav(`/print-orders/${id}`)} />}
     </div>

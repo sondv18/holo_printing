@@ -6,6 +6,7 @@ import { money, qty } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { t, tMsg } from '../lib/i18n.ts';
 import { Alert, Card, Loading, PageHeader, Stat } from '../components/ui.tsx';
+import { OnboardingChecklist } from '../onboarding/index.ts';
 
 export default function Dashboard() {
   const can = useApp((s) => s.can);
@@ -32,6 +33,7 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader title={t('Xin chào, {name}', { name: me.user.fullName })}>{t('Tổng quan hoạt động hôm nay')}</PageHeader>
+      <OnboardingChecklist />
       <div className="mb-4 space-y-2">
         {info.data?.backup?.externalWarning && can('backup.create') && (
           <Alert kind="warn">
