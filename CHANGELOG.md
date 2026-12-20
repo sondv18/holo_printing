@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 0.1.1 — 2026-12-20 (Hướng dẫn trong phần mềm)
+- Hành trình hướng dẫn liền mạch qua 10 màn (Tổng quan → Cài đặt tiệm → Bảng giá in → Sản phẩm → Nhập giấy & kho → Khách hàng → Quầy in nhanh → Đơn in → Số đếm máy → Báo cáo in); nút ❓ "Từ màn này đến hết" / "Chỉ màn này"; trang Hướng dẫn xem từ đầu hoặc tiếp tục từ chỗ dừng.
+- Bỏ qua màn / bước không có quyền, bộ đếm "Màn x/y · Bước a/b"; khung hướng dẫn theo màu chủ đạo. Xem docs/release-notes/v0.1.1.md.
+
 ## 0.1.0 — 2026-12-16 (bản đầu tiên của HOLO Printing)
 - Dựng từ HOLO POS 2.0.2 (các mục bên dưới là lịch sử của HOLO POS, giữ để tham khảo).
 - Bảng giá in theo khổ (A4/A3/A5/khổ lớn), đen trắng/màu, 1/2 mặt, loại giấy, bậc giá theo tổng số trang; gia công theo cuốn/tờ/đơn; máy in kèm chi phí mực.
