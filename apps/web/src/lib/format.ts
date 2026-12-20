@@ -6,7 +6,7 @@ import { t } from './i18n.ts';
 export const tz = () => useApp.getState().me?.store.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
 export const money = (v: number | null | undefined) => (v === null || v === undefined ? '—' : formatMoney(v));
 /** Số nguyên có dấu chấm ngăn hàng nghìn (số đếm máy, số tờ, số mặt in). */
-export const num = (v: number | null | undefined) => (v === null || v === undefined ? '—' : new Intl.NumberFormat('vi-VN').format(v));
+export const num = (v: number | null | undefined) => (v === null || v === undefined ? '—' : new Intl.NumberFormat('vi-VN').format(Object.is(v, -0) ? 0 : v));
 export const qty = (v: number | null | undefined) => (v === null || v === undefined ? '—' : formatQty(v));
 export const dt = (v: number | null | undefined) => (v ? formatDateTime(v, tz()) : '—');
 export const d = (v: number | null | undefined) => (v ? formatDate(v, tz()) : '—');
