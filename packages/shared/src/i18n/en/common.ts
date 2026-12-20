@@ -101,7 +101,7 @@ const en: Record<string, string> = {
     'The code printed in the server log on first run (command: docker compose logs printing). Prevents strangers from taking over a fresh install.',
   'Thông tin cửa hàng': 'Store information',
   'Tên cửa hàng *': 'Store name *',
-  'VD: Tạp hóa Minh Anh': 'e.g. Minh Anh Grocery',
+  'VD: In ấn Minh Anh': 'e.g. Minh Anh Printing',
   'Số điện thoại': 'Phone',
   'Địa chỉ': 'Address',
   'Tài khoản chủ cửa hàng': 'Owner account',

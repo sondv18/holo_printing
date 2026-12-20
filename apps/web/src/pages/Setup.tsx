@@ -78,7 +78,7 @@ export function SetupPage({ onDone }: { onDone: () => void }) {
         <h2 className="mb-2 font-semibold text-brand-700">1. {t('Thông tin cửa hàng')}</h2>
         <div className="mb-6 grid gap-4 sm:grid-cols-2">
           <Field label={t('Tên cửa hàng *')} className="sm:col-span-2">
-            <Input autoFocus value={f.storeName} onChange={set('storeName')} placeholder={t('VD: Tạp hóa Minh Anh')} />
+            <Input autoFocus value={f.storeName} onChange={set('storeName')} placeholder={t('VD: In ấn Minh Anh')} />
           </Field>
           <Field label={t('Số điện thoại')}>
             <Input value={f.storePhone} onChange={set('storePhone')} />
