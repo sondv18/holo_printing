@@ -104,7 +104,11 @@ export const idem = () => `test-key-${Date.now()}-${++keySeq}`;
 
 export async function unitIdOf(c: Client, name: string): Promise<string> {
   const units = await c.ok<any[]>('GET', '/units');
-  return units.find((u) => u.name === name)!.id;
+  const u = units.find((x) => x.name === name);
+  if (u) return u.id;
+  // đơn vị không có sẵn trong danh sách mặc định của tiệm in (vd. Lon, Thùng trong test lõi bán hàng): tạo mới
+  const r = await c.ok<any>('POST', '/units', { name, allowDecimal: false, active: true });
+  return r.id ?? (await c.ok<any[]>('GET', '/units')).find((x) => x.name === name)!.id;
 }
 
 /** Tạo sản phẩm có đơn vị quy đổi, trả {product, baseUnitId, units}. */

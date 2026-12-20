@@ -219,8 +219,8 @@ export async function importTemplate(lang: Lang = 'vi'): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet(t('San pham'));
   ws.addRow(IMPORT_COLUMNS.map(t));
-  ws.addRow(['', t('Nước ngọt Cola lon 330ml'), t('Đồ uống'), t('Lon'), '8930000000011', 10000, 9000, 7500, 48, t('Thùng'), 24, '8930000000028', 220000, 205000]);
-  ws.addRow(['', t('Dây điện đôi 2x1.5'), t('Điện nước'), t('Mét'), '', 12000, 11000, 9000, lang === 'en' ? '150.5' : '150,5', '', '', '', '', '']);
+  ws.addRow(['', t('Giấy A4 70gsm'), t('Giấy in'), t('Tờ'), '8930000000011', 200, 180, 120, 2500, t('Ram'), 500, '8930000000028', 85000, 80000]);
+  ws.addRow(['', t('Màng ép plastic khổ A4 (cuộn)'), t('Vật tư gia công'), t('Mét'), '', 6000, 5500, 3000, lang === 'en' ? '150.5' : '150,5', '', '', '', '', '']);
   ws.getRow(1).font = { bold: true };
   ws.columns.forEach((c) => (c.width = 18));
   return Buffer.from(await wb.xlsx.writeBuffer());

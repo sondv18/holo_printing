@@ -95,7 +95,7 @@ describe('Server theo ngôn ngữ yêu cầu (X-Lang)', () => {
     // File mẫu tiếng Anh nhập lại được (cả giao diện tiếng Việt)
     const pv = await admin.ok<any>('POST', '/products-import/preview?filename=t.xlsx', tpl.rawPayload, { 'content-type': 'application/octet-stream' });
     expect(pv.valid).toBe(2);
-    expect(pv.rows[0].name).toBe(translate('en', 'Nước ngọt Cola lon 330ml'));
+    expect(pv.rows[0].name).toBe(translate('en', 'Giấy A4 70gsm'));
 
     const bad = `${translate('en', 'Tên hàng')},${translate('en', 'Đơn vị')},${RETAIL_EN}\nA,Cai,abc\n`;
     const pe = await admin.ok<any>('POST', '/products-import/preview?filename=a.csv', Buffer.from(bad), { 'content-type': 'application/octet-stream', 'x-lang': 'en' });
