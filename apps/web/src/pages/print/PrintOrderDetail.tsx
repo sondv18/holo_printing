@@ -13,6 +13,7 @@ import { printUrl } from '../../lib/print.ts';
 import { toast, useApp } from '../../lib/store.ts';
 import { confirmDialog } from '../../components/dialogs.tsx';
 import { Alert, Badge, Button, Card, Field, Input, Loading, Modal, MoneyInput, PageHeader, Select, Table } from '../../components/ui.tsx';
+import { DateTime24 } from '../../components/DateTime24.tsx';
 import { StatusBadge, colorLabel, sidesLabel, sizeLabel, statusLabel, usePrintCatalog } from './common.tsx';
 
 type Dlg =
@@ -606,7 +607,7 @@ function EditDialog({ o, onClose, onDone }: { o: any; onClose: () => void; onDon
     >
       <div className="space-y-3">
         <Field label={t('Hẹn trả')}>
-          <Input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />
+          <DateTime24 value={due} onChange={setDue} />
         </Field>
         <Field label={t('Phụ trách')}>
           <Select value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>

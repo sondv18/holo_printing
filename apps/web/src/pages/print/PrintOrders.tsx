@@ -10,6 +10,7 @@ import { dt, money, monthStartIso, todayIso } from '../../lib/format.ts';
 import { t } from '../../lib/i18n.ts';
 import { toast, useApp } from '../../lib/store.ts';
 import { Badge, Button, Card, Checkbox, Field, Input, Modal, MoneyInput, PageHeader, Pager, Select, Table, Textarea } from '../../components/ui.tsx';
+import { DateTime24 } from '../../components/DateTime24.tsx';
 import { CustomerSelect, FinishingsEditor, ItemsEditor, StatusBadge, TotalsBox, emptyItem, finsPayload, itemsPayload, statusLabel, useQuoteCalc, usePrintCatalog, type FinDraft, type ItemDraft } from './common.tsx';
 
 export default function PrintOrders() {
@@ -171,7 +172,7 @@ function NewOrderModal({ onClose, onCreated }: { onClose: () => void; onCreated:
             <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
           </Field>
           <Field label={t('Hẹn trả')}>
-            <Input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />
+            <DateTime24 value={due} onChange={setDue} />
           </Field>
           <Field label={t('File nhận (tên / nơi nhận)')}>
             <Input value={fileRef} placeholder={t('vd. de-thi.pdf qua email')} onChange={(e) => setFileRef(e.target.value)} />

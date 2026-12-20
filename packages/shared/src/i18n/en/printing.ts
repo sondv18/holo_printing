@@ -319,6 +319,8 @@ const printing: Record<string, string> = {
   "Văn phòng phẩm bán chạy hôm nay": "Top stationery today",
   "Văn phòng phẩm hôm nay": "Stationery today",
   "{n} đơn in đã giao": "{n} print orders delivered",
+  "Giờ": "Hour",
+  "Phút": "Minute",
 };
 
 export default printing;
