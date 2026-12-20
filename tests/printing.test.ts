@@ -118,6 +118,17 @@ describe('Đơn in qua API', () => {
     expect(d.totalMinor).toBe(5000);
   });
 
+  it('BR-07 + BR-14: chỉnh số lượng sau khi đổi bảng giá vẫn tính theo bậc đã chốt vào đơn', async () => {
+    const s = await setup();
+    const o = await admin.ok('POST', '/print/orders', { items: [{ ruleId: s.bw1, pages: 10, copies: 1 }] });
+    const itemId = (await admin.ok('GET', `/print/orders/${o.id}`)).items[0].id;
+    await admin.ok('PUT', `/print/rules/${s.bw1}`, { name: 'A4 BW 1 mặt', paperSize: 'A4', colorMode: 'bw', sides: 1, paperName: 'A4 70', tiers: [{ minPages: 1, unitPriceMinor: 900 }] });
+    const d = await admin.ok('POST', `/print/orders/${o.id}/items/${itemId}/adjust`, { pages: 10, copies: 10, reason: 'Khách thêm bản' });
+    // bậc chốt khi tạo: >=1 trang 500 đ, >=100 trang 350 đ (không phải giá mới 900 đ)
+    expect(d.items[0].unitPriceMinor).toBe(350);
+    expect(d.totalMinor).toBe(35000);
+  });
+
   it('BR-11: in lấy ngay trừ tồn giấy theo số tờ kể cả tờ hỏng, thu tiền vào ca', async () => {
     const s = await setup();
     await openShift(admin, 0);

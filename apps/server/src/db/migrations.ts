@@ -719,4 +719,12 @@ CREATE TABLE machine_counters (
 CREATE INDEX idx_counters_machine ON machine_counters(machine_id, created_at);
 `,
   },
+  {
+    // BR-07: chốt cả bậc giá vào dòng đơn, để chỉnh số lượng (BR-14) tính lại theo bậc đã chốt, không theo bảng giá mới.
+    // Dòng cũ (NULL) dùng bậc hiện hành của bảng giá như trước.
+    name: '0003_print_item_tiers',
+    sql: /* sql */ `
+ALTER TABLE print_order_items ADD COLUMN tiers_json TEXT;
+`,
+  },
 ];

@@ -389,7 +389,7 @@ function insertOrder(ctx: AppContext, actor: Actor, kind: 'walkin' | 'scheduled'
   q.items.forEach((it, i) => {
     ctx.db.run(
       `INSERT INTO print_order_items(id, order_id, sort_order, rule_id, rule_name_snapshot, paper_size, color_mode, sides, paper_name, paper_variant_id, description,
-         pages, copies, total_pages, sheets, unit_price_minor, amount_minor, machine_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+         pages, copies, total_pages, sheets, unit_price_minor, amount_minor, machine_id, tiers_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       uuidv7(),
       id,
       i,
@@ -408,6 +408,7 @@ function insertOrder(ctx: AppContext, actor: Actor, kind: 'walkin' | 'scheduled'
       it.unitPriceMinor,
       it.amountMinor,
       it.machineId,
+      it.rule.tiers_json,
     );
   });
   for (const f of q.finishings) {
@@ -878,9 +879,9 @@ export function adjustItem(ctx: AppContext, actor: Actor, orderId: string, itemI
     if (!['received', 'proofing'].includes(o.status)) approver = permOrApproval(ctx, actor, 'print.adjust', approvalToken, 'Đơn đã duyệt / đang in, chỉnh số lượng cần quản lý xác nhận');
     if (input.copies < it.printed_copies) throw conflict('BELOW_PRINTED', `Đã in ${it.printed_copies} bản, không giảm thấp hơn được`);
     if (input.pages !== it.pages && it.printed_copies > 0) throw conflict('ALREADY_PRINTED', 'Đã in một phần, không đổi số trang được');
-    const rule = ctx.db.get<Row>('SELECT * FROM print_price_rules WHERE id = ?', it.rule_id)!;
-    // giá bậc tính lại theo bảng giá đang chốt trong rule (tiers hiện hành)
-    const c = calcPrintLine({ pages: input.pages, copies: input.copies, sides: it.sides as 1 | 2, tiers: JSON.parse(rule.tiers_json) });
+    // BR-07: tính lại theo bậc đã chốt vào dòng khi tạo đơn; dòng cũ chưa có bản chốt thì dùng bậc hiện hành của bảng giá
+    const tiersJson = (it.tiers_json as string | null) ?? (ctx.db.get<Row>('SELECT tiers_json FROM print_price_rules WHERE id = ?', it.rule_id)!.tiers_json as string);
+    const c = calcPrintLine({ pages: input.pages, copies: input.copies, sides: it.sides as 1 | 2, tiers: JSON.parse(tiersJson) });
     ctx.db.run(
       'UPDATE print_order_items SET pages = ?, copies = ?, total_pages = ?, sheets = ?, unit_price_minor = ?, amount_minor = ? WHERE id = ?',
       input.pages,
