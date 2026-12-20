@@ -29,14 +29,15 @@ export default function PrintReport() {
       <div data-tour="print-report-filter" className="mb-4">
         <DateRange value={range} onChange={setRange} />
       </div>
+      {/* Ô số liệu luôn có từ lúc vào màn (dữ liệu chưa về thì hiện —): bước hướng dẫn chỉ vào đây không bị bỏ khi bấm ❓ lúc đang tải */}
+      <div data-tour="print-report-stats" className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+        <Stat label={t('Doanh thu in')} value={money(d?.summary.revenueMinor)} sub={d ? t('{n} đơn · {w} lấy ngay · {r} gấp', { n: d.summary.orderCount, w: d.summary.walkinCount, r: d.summary.rushCount }) : undefined} />
+        <Stat label={t('Chi phí giấy, mực, gia công')} value={money(d?.summary.costMinor)} />
+        <Stat label={t('Lãi gộp in')} value={money(d?.summary.profitMinor)} tone="green" />
+        <Stat label={t('Đơn hủy')} value={d ? d.summary.cancelledCount : '—'} sub={d ? t('Giảm giá {amount}', { amount: money(d.summary.discountMinor) }) : undefined} tone={d?.summary.cancelledCount ? 'red' : undefined} />
+      </div>
       {d && (
         <div className="space-y-4">
-          <div data-tour="print-report-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
-            <Stat label={t('Doanh thu in')} value={money(d.summary.revenueMinor)} sub={t('{n} đơn · {w} lấy ngay · {r} gấp', { n: d.summary.orderCount, w: d.summary.walkinCount, r: d.summary.rushCount })} />
-            <Stat label={t('Chi phí giấy, mực, gia công')} value={money(d.summary.costMinor)} />
-            <Stat label={t('Lãi gộp in')} value={money(d.summary.profitMinor)} tone="green" />
-            <Stat label={t('Đơn hủy')} value={d.summary.cancelledCount} sub={t('Giảm giá {amount}', { amount: money(d.summary.discountMinor) })} tone={d.summary.cancelledCount ? 'red' : undefined} />
-          </div>
           <Card title={t('Sản lượng máy')}>
             <Table
               rows={d.machines}
