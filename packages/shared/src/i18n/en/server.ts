@@ -85,6 +85,7 @@ const en: Record<string, string> = {
   'Mã hàng {sku} đã tồn tại': 'SKU {sku} already exists',
   'Đơn vị không tồn tại': 'Unit does not exist',
   'Không thể đổi đơn vị cơ sở khi sản phẩm đã có giao dịch': 'Cannot change the base unit once the product has transactions',
+  'Sản phẩm đã có giao dịch (đơn bán, phiếu kho) nên không xóa được. Hãy chuyển sang ngừng bán.': 'This product already has transactions (sales, stock documents) so it cannot be deleted. Mark it as discontinued instead.',
   'Không thể đổi hệ số quy đổi của đơn vị đã có giao dịch; hãy tạo đơn vị mới': 'Cannot change the conversion factor of a unit that has transactions; create a new unit instead',
   'Mã vạch {code} đã dùng cho "{name}"': 'Barcode {code} is already used for "{name}"',
 

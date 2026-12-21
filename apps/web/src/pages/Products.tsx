@@ -3,10 +3,11 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Barcode, Download, Plus, Trash2, Upload } from 'lucide-react';
 import type { ProductDto } from '@printing/shared';
-import { api, download, errMsg } from '../lib/api.ts';
+import { api, ApiError, download, errMsg } from '../lib/api.ts';
 import { money, qty } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
-import { t } from '../lib/i18n.ts';
+import { t, tMsg } from '../lib/i18n.ts';
+import { confirmDialog } from '../components/dialogs.tsx';
 import { Alert, Badge, Button, Checkbox, Field, Input, Modal, MoneyInput, PageHeader, Pager, Select, Table, Tabs } from '../components/ui.tsx';
 
 interface Unit {
@@ -177,7 +178,7 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
   const [busy, setBusy] = useState(false);
   const setRow = (i: number, patch: Partial<UnitRow>) => setRows(rows.map((r, j) => (i === j ? { ...r, ...patch } : r)));
 
-  const save = async () => {
+  const save = async (activeOverride?: boolean) => {
     setErr(null);
     if (rows.some((r) => !r.unitId)) return setErr(t('Chọn đơn vị cho mọi dòng'));
     if (rows.some((r) => r.retailPriceMinor === null)) return setErr(t('Nhập giá bán lẻ cho mọi đơn vị'));
@@ -188,7 +189,7 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
         name,
         categoryId: categoryId || null,
         trackInventory: track,
-        active,
+        active: activeOverride ?? active,
         units: rows.map((r) => ({
           id: r.id,
           unitId: r.unitId,
@@ -209,6 +210,32 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
       void qc.invalidateQueries({ queryKey: ['products'] });
       onClose();
     } catch (e) {
+      setErr(errMsg(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Xóa hẳn chỉ khi sản phẩm chưa có giao dịch; đã có thì máy chủ báo PRODUCT_IN_USE -> đề nghị ngừng bán
+  const remove = async () => {
+    if (!product) return;
+    if (!(await confirmDialog(t('Xóa sản phẩm?'), t('Xóa hẳn {name}. Chỉ xóa được sản phẩm chưa từng bán hay nhập kho.', { name: product.name }), t('Xóa'), true))) return;
+    setErr(null);
+    setBusy(true);
+    try {
+      await api.del(`/products/${product.id}`);
+      toast(t('Đã xóa sản phẩm'));
+      void qc.invalidateQueries({ queryKey: ['products'] });
+      onClose();
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'PRODUCT_IN_USE') {
+        setBusy(false);
+        if (product.active && (await confirmDialog(t('Không xóa được'), tMsg(e.message), t('Chuyển sang ngừng bán')))) {
+          setActive(false);
+          await save(false);
+        } else if (!product.active) setErr(errMsg(e));
+        return;
+      }
       setErr(errMsg(e));
     } finally {
       setBusy(false);
@@ -236,6 +263,11 @@ function ProductForm({ product, onClose }: { product: ProductDto | null; onClose
       title={product ? t('Sửa: {name}', { name: product.name }) : t('Thêm sản phẩm')}
       footer={
         <>
+          {product && can('products.write') && (
+            <Button variant="ghost" className="mr-auto text-red-600! hover:bg-red-50!" onClick={() => void remove()} disabled={busy}>
+              <Trash2 size={16} /> {t('Xóa')}
+            </Button>
+          )}
           <Button variant="ghost" onClick={onClose}>
             {t('Hủy')}
           </Button>

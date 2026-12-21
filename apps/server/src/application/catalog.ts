@@ -401,6 +401,54 @@ export function generateInternalBarcode(ctx: AppContext, actor: Actor, productUn
   });
 }
 
+/** Nơi một sản phẩm có thể đã được dùng; có một chỗ là không cho xóa (chỉ ngừng bán) để báo cáo và giá vốn không lệch. */
+const PRODUCT_USAGE: { table: string; col: 'variant_id' | 'product_unit_id'; label: string }[] = [
+  { table: 'sale_items', col: 'variant_id', label: 'đơn bán' },
+  { table: 'draft_order_items', col: 'product_unit_id', label: 'đơn đang mở' },
+  { table: 'stock_movements', col: 'variant_id', label: 'lịch sử kho' },
+  { table: 'stock_receipt_items', col: 'product_unit_id', label: 'phiếu nhập' },
+  { table: 'stock_count_items', col: 'variant_id', label: 'phiếu kiểm kho' },
+  { table: 'stock_adjustment_items', col: 'variant_id', label: 'phiếu điều chỉnh kho' },
+];
+
+/** Sản phẩm đã có giao dịch chưa (dùng để quyết định cho xóa hay chỉ ngừng bán). */
+export function productUsage(ctx: AppContext, productId: string): string[] {
+  const used: string[] = [];
+  for (const u of PRODUCT_USAGE) {
+    const sub =
+      u.col === 'variant_id'
+        ? 'SELECT id FROM product_variants WHERE product_id = ?'
+        : 'SELECT pu.id FROM product_units pu JOIN product_variants v ON v.id = pu.variant_id WHERE v.product_id = ?';
+    if (ctx.db.get(`SELECT 1 FROM ${u.table} WHERE ${u.col} IN (${sub}) LIMIT 1`, productId)) used.push(u.label);
+  }
+  return used;
+}
+
+/** Xóa hẳn sản phẩm chưa từng có giao dịch (vd. tạo nhầm). Đã có giao dịch thì báo PRODUCT_IN_USE, hãy ngừng bán. */
+export function deleteProduct(ctx: AppContext, actor: Actor, id: string): void {
+  ctx.db.tx(() => {
+    const p = ctx.db.get<Row>('SELECT id, sku, name FROM products WHERE id = ? AND store_id = ?', id, ctx.storeId());
+    if (!p) throw notFound('Sản phẩm');
+    const used = productUsage(ctx, id);
+    if (used.length) throw conflict('PRODUCT_IN_USE', 'Sản phẩm đã có giao dịch (đơn bán, phiếu kho) nên không xóa được. Hãy chuyển sang ngừng bán.', { usedIn: used });
+    const variants = 'SELECT id FROM product_variants WHERE product_id = ?';
+    const units = `SELECT id FROM product_units WHERE variant_id IN (${variants})`;
+    ctx.db.run(`DELETE FROM product_barcodes WHERE product_unit_id IN (${units})`, id);
+    ctx.db.run(`DELETE FROM product_units WHERE variant_id IN (${variants})`, id);
+    ctx.db.run(`DELETE FROM stock_balances WHERE variant_id IN (${variants}) AND qty_on_hand_milli = 0`, id);
+    try {
+      ctx.db.run('DELETE FROM product_variants WHERE product_id = ?', id);
+      ctx.db.run('DELETE FROM products WHERE id = ?', id);
+    } catch (e) {
+      // Lưới an toàn: bảng khác (thêm sau này) vẫn trỏ tới sản phẩm -> khóa ngoại chặn, cả giao dịch được hoàn lại
+      if (/FOREIGN KEY/i.test(String((e as Error)?.message))) throw conflict('PRODUCT_IN_USE', 'Sản phẩm đã có giao dịch (đơn bán, phiếu kho) nên không xóa được. Hãy chuyển sang ngừng bán.');
+      throw e;
+    }
+    ctx.db.run('DELETE FROM products_fts WHERE product_id = ?', id);
+    ctx.audit(actor, 'product.delete', 'product', id, { sku: p.sku, name: p.name });
+  });
+}
+
 /** Giá áp dụng cho một đơn vị theo mức giá của khách. */
 export function priceFor(unit: { retail_price_minor: number; wholesale_price_minor: number | null }, level: 'retail' | 'wholesale'): number {
   return level === 'wholesale' && unit.wholesale_price_minor !== null ? unit.wholesale_price_minor : unit.retail_price_minor;

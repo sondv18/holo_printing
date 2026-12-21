@@ -256,6 +256,11 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext, opts
     const id = catalog.saveProduct(ctx, A(req), p(req).id!, ProductInput.parse(req.body));
     return catalog.getProduct(ctx, id);
   });
+  app.delete(`${base}/products/:id`, async (req) => {
+    need(req, 'products.write');
+    catalog.deleteProduct(ctx, A(req), p(req).id!);
+    return { ok: true };
+  });
   app.post(`${base}/product-units/:id/internal-barcode`, async (req) => {
     need(req, 'products.write');
     return { barcode: catalog.generateInternalBarcode(ctx, A(req), p(req).id!) };
