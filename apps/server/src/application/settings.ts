@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: Record<string, unknown> = {
   showQrOnReceipt: false,
   backupExternalDir: null,
   backupPasswordEnabled: false,
+  backupOrdersExcel: true,
   updateCheckEnabled: true,
   sessionIdleHours: 12,
   discountLimits: DEFAULT_DISCOUNT_LIMITS,
@@ -38,6 +39,7 @@ export function getStoreSettings(ctx: AppContext): StoreSettingsInput & { timezo
     showQrOnReceipt: g('showQrOnReceipt'),
     backupExternalDir: ctx.opts.server ? ctx.opts.server.externalBackupDir : g('backupExternalDir'),
     backupPasswordEnabled: g('backupPasswordEnabled'),
+    backupOrdersExcel: g('backupOrdersExcel'),
     updateCheckEnabled: g('updateCheckEnabled'),
     sessionIdleHours: g('sessionIdleHours'),
   };
