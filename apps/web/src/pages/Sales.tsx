@@ -23,7 +23,7 @@ export default function Sales() {
   return (
     <div>
       <PageHeader title={t('Đơn đã bán')} />
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="sales-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <DateRange
           value={range}
           onChange={(r) => {
@@ -104,7 +104,7 @@ export function SaleDetail({ id, onClose }: { id: string; onClose: () => void })
       }
     >
       {d && (
-        <div className="space-y-3 text-sm">
+        <div data-tour="sale-detail" className="space-y-3 text-sm">
           {d.status === 'voided' && (
             <Alert kind="error">
               {t('Đã hủy lúc {time} bởi {user}. Lý do: {reason}', { time: dt(d.voidedAt), user: d.voidedBy ?? '', reason: d.voidReason ?? '' })}

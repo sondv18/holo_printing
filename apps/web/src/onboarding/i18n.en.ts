@@ -156,6 +156,53 @@ const en: Record<string, string> = {
   'Doanh thu in, chi phí giấy, mực, gia công và lãi gộp trong khoảng đã chọn. Bên dưới: sản lượng từng máy, giấy đã dùng, lãi từng đơn.': 'Print revenue, paper, ink and finishing costs and gross profit for the range. Below: output per machine, paper used, profit per order.',
   'Xuất Excel': 'Export to Excel',
   'Tải báo cáo về máy để gửi kế toán hoặc lưu trữ.': 'Download the report to send to your accountant or keep on file.',
+  // Tour: Bán văn phòng phẩm, Đơn đã bán, Báo cáo
+  'Bán văn phòng phẩm': 'Stationery sales',
+  'Bán giấy, bìa, bút, file... theo mã vạch: tìm hàng, giỏ, khách, thanh toán, in lại.':
+    'Sell paper, covers, pens, folders... by barcode: find items, cart, customer, payment, reprint.',
+  'Mở ca trước khi bán': 'Open a shift before selling',
+  'Nhập tiền mặt đang có trong két rồi bấm "Mở ca". Hướng dẫn sẽ tự đi tiếp khi ca đã mở.':
+    'Enter the cash currently in the drawer and click "Open shift". The guide moves on once the shift is open.',
+  'Tìm hàng (F3)': 'Find items (F3)',
+  'Màn này bán hàng có sẵn: văn phòng phẩm, giấy ram, bìa, file. Tiền in, photo theo trang thì thu ở Quầy in nhanh. Quét mã vạch hoặc gõ tên rồi Enter.':
+    'This screen sells ready goods: stationery, reams of paper, covers, folders. Printing and copying charged per page are taken at the Walk-in counter. Scan a barcode or type a name, then press Enter.',
+  'Giỏ hàng': 'Cart',
+  'Sửa số lượng (+/-), bấm vào đơn giá để giảm giá hoặc sửa giá dòng. F2 tạo đơn mới khi cần phục vụ hai khách cùng lúc.':
+    'Change quantities (+/-), click a unit price to discount or change it. F2 opens a new order when serving two customers at once.',
+  'Chọn khách (F4)': 'Choose customer (F4)',
+  'Gắn khách quen (trường học, công ty) để bán giá sỉ hoặc ghi nợ. Không chọn = khách lẻ.':
+    'Attach a regular customer (school, company) to sell at wholesale price or on credit. None = walk-in customer.',
+  'Thanh toán (F9)': 'Payment (F9)',
+  'Tiền mặt (tự tính tiền thừa), chuyển khoản, thẻ, kết hợp hoặc ghi nợ. Thanh toán xong hóa đơn được in.':
+    'Cash (change is calculated), bank transfer, card, split or on credit. The receipt prints after payment.',
+  'In lại đơn trước (F10)': 'Reprint the last order (F10)',
+  'Khách cần thêm một bản hóa đơn? Bấm đây hoặc F10.':
+    'Customer needs another copy of the receipt? Click here or press F10.',
+  'Đơn đã bán': 'Sales',
+  'Tra cứu đơn văn phòng phẩm đã bán, in lại, hủy đơn.': 'Look up stationery sales, reprint, void.',
+  'Tìm đơn': 'Find an order',
+  'Chọn khoảng ngày, gõ số phiếu, tên hoặc số điện thoại khách; lọc đơn hoàn thành hoặc đã hủy. Đơn in, photo xem ở màn Đơn in.':
+    'Pick a date range, type the order number, customer name or phone; filter completed or voided orders. Print and copy jobs are on the Print orders screen.',
+  'Danh sách đơn': 'Order list',
+  'Thời gian, khách, thu ngân, tiền ghi nợ và tổng tiền. Bấm một đơn để xem chi tiết; hướng dẫn tự đi tiếp khi chi tiết mở ra.':
+    'Time, customer, cashier, amount on credit and total. Click an order to see details; the guide moves on when they open.',
+  'In lại hoặc hủy đơn': 'Reprint or void',
+  'Xem từng dòng hàng và cách thanh toán. "In lại" in thêm hóa đơn; "Hủy đơn" cần lý do, hàng được hoàn về kho.':
+    'See each line and how it was paid. "Reprint" prints another copy; "Void" needs a reason and returns the goods to stock.',
+  'Báo cáo bán văn phòng phẩm': 'Stationery sales reports',
+  'Báo cáo': 'Reports',
+  'Doanh thu, lãi gộp văn phòng phẩm, công nợ khách, đơn hủy; xuất Excel.':
+    'Stationery revenue and gross profit, customer debts, voided orders; Excel export.',
+  'Các loại báo cáo': 'Report types',
+  'Doanh thu và lãi gộp hàng bán ở màn Bán văn phòng phẩm; công nợ khách hàng; đơn hủy. Doanh thu in, chi phí giấy mực, sản lượng máy xem ở Báo cáo in.':
+    'Revenue and gross profit for goods sold on the Stationery sales screen; customer debts; voided orders. Print revenue, paper and ink costs and machine output are in the Print report.',
+  'Khoảng ngày và cách nhóm': 'Date range and grouping',
+  'Chọn hôm nay, tuần, tháng hoặc khoảng tùy ý; nhóm theo ngày, sản phẩm, danh mục, thu ngân, khách hàng hoặc hình thức thanh toán.':
+    'Choose today, this week, this month or a custom range; group by day, product, category, cashier, customer or payment method.',
+  'Số liệu tổng': 'Totals',
+  'Doanh thu thuần, lãi gộp, bán ghi nợ và đơn hủy trong khoảng đã chọn.':
+    'Net revenue, gross profit, credit sales and voided orders in the chosen range.',
+  'Xuất Excel / CSV': 'Export to Excel / CSV',
 };
 
 export default en;

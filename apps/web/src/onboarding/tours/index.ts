@@ -343,7 +343,126 @@ const printReport: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, storeInfo, pricing, products, inventory, customers, quick, orders, counters, printReport];
+const stationeryPos: TourDef = {
+  id: 'pos',
+  title: 'Bán văn phòng phẩm',
+  screen: 'Bán văn phòng phẩm',
+  summary: 'Bán giấy, bìa, bút, file... theo mã vạch: tìm hàng, giỏ, khách, thanh toán, in lại.',
+  routes: ['/pos'],
+  perms: ['sales.create'],
+  steps: [
+    {
+      target: 'pos-open-shift',
+      route: '/pos',
+      optional: true,
+      title: 'Mở ca trước khi bán',
+      body: 'Nhập tiền mặt đang có trong két rồi bấm "Mở ca". Hướng dẫn sẽ tự đi tiếp khi ca đã mở.',
+      advanceWhen: { appear: 'pos-search' },
+    },
+    {
+      target: 'pos-search',
+      route: '/pos',
+      title: 'Tìm hàng (F3)',
+      body: 'Màn này bán hàng có sẵn: văn phòng phẩm, giấy ram, bìa, file. Tiền in, photo theo trang thì thu ở Quầy in nhanh. Quét mã vạch hoặc gõ tên rồi Enter.',
+      side: 'bottom',
+    },
+    {
+      target: 'pos-cart',
+      title: 'Giỏ hàng',
+      body: 'Sửa số lượng (+/-), bấm vào đơn giá để giảm giá hoặc sửa giá dòng. F2 tạo đơn mới khi cần phục vụ hai khách cùng lúc.',
+      side: 'top',
+    },
+    {
+      target: 'pos-customer',
+      title: 'Chọn khách (F4)',
+      body: 'Gắn khách quen (trường học, công ty) để bán giá sỉ hoặc ghi nợ. Không chọn = khách lẻ.',
+      side: 'left',
+    },
+    {
+      target: 'pos-pay',
+      title: 'Thanh toán (F9)',
+      body: 'Tiền mặt (tự tính tiền thừa), chuyển khoản, thẻ, kết hợp hoặc ghi nợ. Thanh toán xong hóa đơn được in.',
+      side: 'top',
+    },
+    {
+      target: 'pos-reprint',
+      title: 'In lại đơn trước (F10)',
+      body: 'Khách cần thêm một bản hóa đơn? Bấm đây hoặc F10.',
+      side: 'top',
+    },
+  ],
+};
+
+const stationerySales: TourDef = {
+  id: 'sales',
+  title: 'Đơn đã bán',
+  screen: 'Đơn đã bán',
+  summary: 'Tra cứu đơn văn phòng phẩm đã bán, in lại, hủy đơn.',
+  routes: ['/sales'],
+  steps: [
+    {
+      target: 'sales-filter',
+      route: '/sales',
+      title: 'Tìm đơn',
+      body: 'Chọn khoảng ngày, gõ số phiếu, tên hoặc số điện thoại khách; lọc đơn hoàn thành hoặc đã hủy. Đơn in, photo xem ở màn Đơn in.',
+      side: 'bottom',
+    },
+    {
+      target: 'sales-list',
+      title: 'Danh sách đơn',
+      body: 'Thời gian, khách, thu ngân, tiền ghi nợ và tổng tiền. Bấm một đơn để xem chi tiết; hướng dẫn tự đi tiếp khi chi tiết mở ra.',
+      side: 'top',
+      advanceWhen: { appear: 'sale-detail' },
+    },
+    {
+      target: 'sale-detail',
+      optional: true,
+      title: 'In lại hoặc hủy đơn',
+      body: 'Xem từng dòng hàng và cách thanh toán. "In lại" in thêm hóa đơn; "Hủy đơn" cần lý do, hàng được hoàn về kho.',
+      side: 'bottom',
+    },
+  ],
+};
+
+const stationeryReports: TourDef = {
+  id: 'reports',
+  title: 'Báo cáo bán văn phòng phẩm',
+  screen: 'Báo cáo',
+  summary: 'Doanh thu, lãi gộp văn phòng phẩm, công nợ khách, đơn hủy; xuất Excel.',
+  routes: ['/reports'],
+  perms: ['reports.view'],
+  steps: [
+    {
+      target: 'reports-tabs',
+      route: '/reports',
+      title: 'Các loại báo cáo',
+      body: 'Doanh thu và lãi gộp hàng bán ở màn Bán văn phòng phẩm; công nợ khách hàng; đơn hủy. Doanh thu in, chi phí giấy mực, sản lượng máy xem ở Báo cáo in.',
+      side: 'bottom',
+    },
+    {
+      target: 'reports-filter',
+      optional: true,
+      title: 'Khoảng ngày và cách nhóm',
+      body: 'Chọn hôm nay, tuần, tháng hoặc khoảng tùy ý; nhóm theo ngày, sản phẩm, danh mục, thu ngân, khách hàng hoặc hình thức thanh toán.',
+      side: 'bottom',
+    },
+    {
+      target: 'reports-stats',
+      optional: true,
+      title: 'Số liệu tổng',
+      body: 'Doanh thu thuần, lãi gộp, bán ghi nợ và đơn hủy trong khoảng đã chọn.',
+      side: 'bottom',
+    },
+    {
+      target: 'reports-export',
+      title: 'Xuất Excel / CSV',
+      body: 'Tải báo cáo về máy để gửi kế toán hoặc lưu trữ.',
+      side: 'left',
+    },
+  ],
+};
+
+export const TOURS: TourDef[] = [welcome, storeInfo, pricing, products, inventory, customers, quick, orders, counters, printReport, stationeryPos, stationerySales, stationeryReports];
 
 /**
  * Hành trình đầy đủ theo thứ tự nghiệp vụ tiệm in: cài đặt → bảng giá → giấy, vật tư → khách → nhận đơn →

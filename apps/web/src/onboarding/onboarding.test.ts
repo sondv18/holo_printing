@@ -110,8 +110,10 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('thu ngân, thợ in chỉ thấy tour màn mình được dùng', () => {
-    expect(ids(viewer('cashier')).sort()).toEqual(['counters', 'customers', 'orders', 'quick', 'welcome'].sort());
-    expect(ids(viewer('operator')).sort()).toEqual(['counters', 'orders', 'welcome'].sort());
+    expect(ids(viewer('cashier')).sort()).toEqual(['counters', 'customers', 'orders', 'pos', 'quick', 'sales', 'welcome'].sort());
+    expect(ids(viewer('operator')).sort()).toEqual(['counters', 'orders', 'sales', 'welcome'].sort());
+    expect(ids(viewer('operator'))).not.toContain('pos');
+    expect(ids(viewer('cashier'))).not.toContain('reports');
   });
   it('quản lý không thấy tour cần quyền cài đặt', () => {
     const m = ids(viewer('manager'));
@@ -137,6 +139,10 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   });
   it('nút ❓: tour của màn hiện tại, đã lọc quyền, không gồm What\'s New', () => {
     expect(toursForRoute(TOURS, '/quick', viewer('cashier')).map((t) => t.id)).toEqual(['quick']);
+    expect(toursForRoute(TOURS, '/pos', viewer('cashier')).map((t) => t.id)).toEqual(['pos']);
+    expect(toursForRoute(TOURS, '/sales', viewer('operator')).map((t) => t.id)).toEqual(['sales']);
+    expect(toursForRoute(TOURS, '/reports', viewer('manager')).map((t) => t.id)).toEqual(['reports']);
+    expect(toursForRoute(TOURS, '/reports', viewer('cashier'))).toEqual([]);
     expect(toursForRoute(TOURS, '/print-orders/abc', viewer('operator')).map((t) => t.id)).toEqual(['orders']);
     expect(toursForRoute(TOURS, '/print-pricing', viewer('operator'))).toEqual([]);
     expect(toursForRoute(TOURS, '/products', viewer('cashier'))).toEqual([]);
