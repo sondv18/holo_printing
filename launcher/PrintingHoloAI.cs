@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("HOLO Printing")]
 [assembly: AssemblyDescription("Phan mem quan ly tiem in, photocopy - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Printing contributors - GPL-3.0-or-later")]
-[assembly: AssemblyVersion("0.1.3.0")]
-[assembly: AssemblyFileVersion("0.1.3.0")]
+[assembly: AssemblyVersion("0.1.4.0")]
+[assembly: AssemblyFileVersion("0.1.4.0")]
 
 namespace PrintingHoloAI
 {
