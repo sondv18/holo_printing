@@ -94,7 +94,7 @@ function CreateCount({ onClose, onCreated }: { onClose: () => void; onCreated: (
 function CountEditor({ id, onClose }: { id: string; onClose: () => void }) {
   const qc = useQueryClient();
   const can = useApp((s) => s.can);
-  const c = useQuery({ queryKey: ['count', id], queryFn: () => api.get<any>(`/inventory/counts/${id}`) });
+  const c = useQuery({ queryKey: ['count', id], queryFn: () => api.get<any>(`/inventory/counts/${id}`), gcTime: 0 }); // không giữ bản cũ: mở lại phiếu phải thấy số vừa lưu
   const [counted, setCounted] = useState<Record<string, number | null>>({});
   const [filter, setFilter] = useState('');
   const [onlyUncounted, setOnlyUncounted] = useState(false);
@@ -106,7 +106,11 @@ function CountEditor({ id, onClose }: { id: string; onClose: () => void }) {
     if (c.data) {
       const m: Record<string, number | null> = {};
       for (const i of c.data.items) m[i.variantId] = i.countedQtyMilli;
-      setCounted(m);
+      // Số đang nhập chưa lưu được giữ lại khi dữ liệu tải lại
+      setCounted((old) => {
+        for (const v of dirty.current) m[v] = old[v] ?? null;
+        return m;
+      });
     }
   }, [c.data]);
 
@@ -119,8 +123,14 @@ function CountEditor({ id, onClose }: { id: string; onClose: () => void }) {
   const saveProgress = async () => {
     if (!dirty.current.size) return;
     const payload = [...dirty.current].map((v) => ({ variantId: v, countedQtyMilli: counted[v] ?? null }));
-    await api.patch(`/inventory/counts/${id}/items`, { items: payload });
     dirty.current.clear();
+    try {
+      await api.patch(`/inventory/counts/${id}/items`, { items: payload });
+    } catch (e) {
+      for (const i of payload) dirty.current.add(i.variantId);
+      throw e;
+    }
+    void qc.invalidateQueries({ queryKey: ['counts'] });
   };
   const setQty = (v: string, q: number | null) => {
     dirty.current.add(v);
@@ -163,8 +173,14 @@ function CountEditor({ id, onClose }: { id: string; onClose: () => void }) {
       open
       size="xl"
       onClose={() => {
-        void saveProgress().catch(() => undefined);
-        onClose();
+        // Lưu xong mới đóng; lưu lỗi thì giữ phiếu mở để không mất số đã đếm
+        void saveProgress()
+          .then(onClose)
+          .catch((e) => {
+            toast(errMsg(e), 'error');
+            // Phiếu đã chốt/hủy ở máy khác hoặc hết quyền: không lưu được nữa, cho đóng
+            if (e instanceof ApiError && (e.code === 'COUNT_LOCKED' || [401, 403, 404].includes(e.status))) onClose();
+          });
       }}
       title={c.data?.countNo ? t('Kiểm kê {no}', { no: c.data.countNo }) : t('Phiếu kiểm kê')}
       footer={
