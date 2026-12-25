@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Printing - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.5 /DSRCDIR=..\release\PrintingHoloAI /DOUTFILE=..\release\PrintingHoloAI-0.1.5-Setup.exe PrintingHoloAI.nsi
+; Build: makensis /DVERSION=0.1.6 /DSRCDIR=..\release\PrintingHoloAI /DOUTFILE=..\release\PrintingHoloAI-0.1.6-Setup.exe PrintingHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
