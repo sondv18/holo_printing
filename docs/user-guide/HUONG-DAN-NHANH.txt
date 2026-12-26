@@ -11,6 +11,8 @@ HOLO Printing - HƯỚNG DẪN NHANH
    - Lần đầu: nhập tên tiệm, tạo tài khoản chủ tiệm (mật khẩu + mã PIN).
    - Quên mật khẩu chủ/quản trị: chuột phải biểu tượng khay > Đặt lại mật khẩu.
      Dữ liệu giữ nguyên, không cần cài lại.
+   - Có bản mới: phần mềm hiện thông báo, chủ bấm Cập nhật ngay. Phần mềm tự tải,
+     sao lưu rồi mở bộ cài. Dữ liệu giữ nguyên. Cần có mạng.
 
 2. QUẦY IN NHANH (F1)
    - Mở ca: nhập tiền mặt đầu ca (bắt buộc trước khi thu tiền).
